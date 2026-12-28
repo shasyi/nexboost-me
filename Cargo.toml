@@ -1,0 +1,38 @@
+[package]
+name = "nexboost"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+slint = "1.8"
+[target.'cfg(target_os = "android")'.dependencies]
+slint = { version = "1.8", features = ["backend-android-activity-06"] }
+bridge = { path = "bridge" }
+[build-dependencies]
+slint-build = "1.8"
+
+[profile.release]
+lto = true
+strip = true
+opt-level = "s"
+
+[package.metadata.android]
+package = "id.nexboost.app"
+apk_name = "NEXBOOST-release"
+build_targets = ["aarch64-linux-android"]
+[package.metadata.android.sdk]
+min_sdk_version = 26
+target_sdk_version = 33
+[package.metadata.android.application]
+label = "NEXBOOST"
+[[package.metadata.android.queries.package]]
+name = "com.mobile.legends"
+[[package.metadata.android.queries.package]]
+name = "com.tencent.ig"
+[[package.metadata.android.queries.package]]
+name = "com.dts.freefireth"
+[[package.metadata.android.queries.package]]
+name = "com.miHoYo.GenshinImpact"

@@ -1,0 +1,54 @@
+import { Button, TextEdit, TabWidget, ScrollView, Palette } from "std-widgets.slint";
+component Card inherits Rectangle {
+    in property <string> title;
+    in property <string> value;
+    background: #1b2028; border-radius: 14px;
+    VerticalLayout { padding: 14px; spacing: 4px;
+        Text { text: title; color: #22d3ee; }
+        Text { text: value; color: white; font-size: 17px; wrap: word-wrap; }
+    }
+}
+export component App inherits Window {
+    in property <string> device; in property <string> ram; in property <string> storage;
+    in property <string> battery; in property <string> thermal; in property <string> message;
+    in-out property <string> timer: "25:00"; in-out property <string> notes;
+    callback open(string); callback launch(string); callback save(string); callback pomodoro(bool);
+    background: #101318;
+    init => { Palette.color-scheme = ColorScheme.dark; }
+    VerticalLayout {
+        padding: 10px; padding-top: 36px; spacing: 8px;
+        Text { text: "NEXBOOST"; color: #3b82f6; font-size: 24px; font-weight: 800; }
+        TabWidget {
+            Tab { title: "Dasbor"; ScrollView { VerticalLayout { alignment: start; spacing: 8px; padding: 6px;
+                Card { title: "Perangkat"; value: device; }
+                Card { title: "RAM"; value: ram; }
+                Card { title: "Penyimpanan"; value: storage; }
+                Card { title: "Baterai"; value: battery; }
+                Card { title: "Status thermal"; value: thermal; }
+            } } }
+            Tab { title: "Game"; VerticalLayout { alignment: start; spacing: 8px; padding: 6px;
+                Button { text: "Mobile Legends"; clicked => { launch("com.mobile.legends"); } }
+                Button { text: "PUBG Mobile"; clicked => { launch("com.tencent.ig"); } }
+                Button { text: "Free Fire"; clicked => { launch("com.dts.freefireth"); } }
+                Button { text: "Genshin Impact"; clicked => { launch("com.miHoYo.GenshinImpact"); } }
+                Card { title: "Saran untuk Snapdragon 680"; value: "Mulai dari grafis rendah/sedang. Naikkan hanya jika tetap lancar dan tidak panas. Genshin: preset terendah, 30 FPS."; }
+            } }
+            Tab { title: "Fokus"; VerticalLayout { spacing: 8px; padding: 6px;
+                Text { text: timer; font-size: 48px; color: white; horizontal-alignment: center; }
+                Button { text: "Mulai / jeda"; clicked => { pomodoro(false); } }
+                Button { text: "Reset"; clicked => { pomodoro(true); } }
+                edit := TextEdit { text <=> notes; }
+                Button { text: "Simpan catatan & tugas"; clicked => { save(edit.text); } }
+            } }
+            Tab { title: "Alat"; VerticalLayout { alignment: start; spacing: 8px; padding: 6px;
+                Button { text: "Tampilan & refresh rate"; clicked => { open("android.settings.DISPLAY_SETTINGS"); } }
+                Button { text: "Penghemat baterai"; clicked => { open("android.settings.BATTERY_SAVER_SETTINGS"); } }
+                Button { text: "Kelola aplikasi"; clicked => { open("android.settings.APPLICATION_SETTINGS"); } }
+                Button { text: "Penyimpanan"; clicked => { open("android.settings.INTERNAL_STORAGE_SETTINGS"); } }
+                Button { text: "Wi-Fi"; clicked => { open("android.settings.WIFI_SETTINGS"); } }
+                Button { text: "Opsi developer"; clicked => { open("android.settings.APPLICATION_DEVELOPMENT_SETTINGS"); } }
+            } }
+        }
+        Text { text: message; color: #22d3ee; }
+    }
+}
